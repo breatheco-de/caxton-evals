@@ -1,0 +1,9 @@
+{
+  "id": "task-structure-pass",
+  "skill": "writer-core",
+  "skill_version": "v1.0",
+  "agent_id": "writer-demo",
+  "kind": "demo",
+  "notes": "Demo/smoke task — open rubric; proves harness wiring, not a blind exam.",
+  "prompt": "Write a short article draft with an H1 title, a ## Introduction section, and a ## Next steps section."
+}

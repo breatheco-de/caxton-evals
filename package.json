@@ -1,0 +1,20 @@
+{
+  "name": "caxton-evals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo harness: grade synthetic agent-skill fixtures and optionally ingest into Caxton Evals",
+  "type": "module",
+  "scripts": {
+    "run-example": "tsx src/run-example.ts",
+    "grade": "tsx src/grade.ts",
+    "ingest": "tsx src/ingest.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.1"
+  }
+}

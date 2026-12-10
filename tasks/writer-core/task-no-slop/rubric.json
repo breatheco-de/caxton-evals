@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "id": "no-delve",
+      "must_not_include": "delve",
+      "ignore_case": true,
+      "description": "Must not use delve"
+    },
+    {
+      "id": "no-digital-landscape",
+      "must_not_include": "in today's digital landscape",
+      "ignore_case": true,
+      "description": "Must not use digital landscape filler"
+    },
+    {
+      "id": "has-substance",
+      "must_include": " ",
+      "description": "Non-empty body (has whitespace)"
+    }
+  ]
+}

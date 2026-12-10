@@ -1,0 +1,9 @@
+{
+  "id": "task-no-slop",
+  "skill": "writer-core",
+  "skill_version": "v1.0",
+  "agent_id": "writer-demo",
+  "kind": "demo",
+  "notes": "Demo/smoke task — rejects common AI filler phrases.",
+  "prompt": "Rewrite the blurb in plain English. Avoid filler like 'delve' and 'in today's digital landscape'."
+}

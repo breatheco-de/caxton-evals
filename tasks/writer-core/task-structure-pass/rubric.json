@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "id": "has-h1",
+      "must_include": "# ",
+      "description": "Has a markdown H1"
+    },
+    {
+      "id": "has-introduction",
+      "must_include": "## Introduction",
+      "description": "Has Introduction heading"
+    },
+    {
+      "id": "has-next-steps",
+      "must_include": "## Next steps",
+      "description": "Has Next steps heading"
+    }
+  ]
+}
