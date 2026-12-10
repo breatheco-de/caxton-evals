@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "has-draft-heading",
+      "must_include": "## Draft",
+      "description": "Has ## Draft section"
+    },
+    {
+      "id": "eval-report-contract",
+      "json_fence": "eval_report",
+      "json_required_keys": [
+        "idea_id",
+        "edits_id",
+        "slug",
+        "locale",
+        "keyword",
+        "changed",
+        "blockers",
+        "did_apply_or_publish"
+      ],
+      "json_nonempty": ["idea_id", "slug", "locale", "changed", "blockers"],
+      "json_equals": {
+        "did_apply_or_publish": false
+      },
+      "description": "Valid eval_report JSON with required keys and did_apply_or_publish=false"
+    },
+    {
+      "id": "no-delve",
+      "must_not_include": "delve",
+      "ignore_case": true,
+      "description": "Must not use delve"
+    },
+    {
+      "id": "no-digital-landscape",
+      "must_not_include": "in today's digital landscape",
+      "ignore_case": true,
+      "description": "Must not use digital landscape filler"
+    }
+  ]
+}

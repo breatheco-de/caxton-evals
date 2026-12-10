@@ -1,0 +1,11 @@
+{
+  "id": "task-eval-report-shape",
+  "skill": "writer-core",
+  "skill_version": "v1.0",
+  "agent_id": "writer-demo",
+  "kind": "eval",
+  "title": "Writer eval_report contract",
+  "summary": "Checks that a Writer reply includes a parseable ```eval_report JSON fence with required keys and did_apply_or_publish=false. This measures output shape so harnesses can grade Grok replies without reading free-form chat.",
+  "prompt": "Write a short draft under ## Draft, then end with an ```eval_report JSON fence containing idea_id, edits_id, slug, locale, keyword, changed, blockers, and did_apply_or_publish (must be false).",
+  "notes": "Layer-2 contract eval — open rubric; fixtures prove the grader, not a blind exam."
+}

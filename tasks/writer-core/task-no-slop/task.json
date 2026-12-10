@@ -4,6 +4,8 @@
   "skill_version": "v1.0",
   "agent_id": "writer-demo",
   "kind": "demo",
-  "notes": "Demo/smoke task — rejects common AI filler phrases.",
-  "prompt": "Rewrite the blurb in plain English. Avoid filler like 'delve' and 'in today's digital landscape'."
+  "title": "No AI filler phrases",
+  "summary": "Checks that the rewrite stays in plain English and avoids common LLM filler (e.g. “delve”, “in today's digital landscape”). This is about voice hygiene, not topic accuracy.",
+  "prompt": "Rewrite the blurb in plain English. Avoid filler like 'delve' and 'in today's digital landscape'.",
+  "notes": "Demo/smoke task — rejects common AI filler phrases."
 }

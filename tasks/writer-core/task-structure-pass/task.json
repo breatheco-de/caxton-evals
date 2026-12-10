@@ -4,6 +4,8 @@
   "skill_version": "v1.0",
   "agent_id": "writer-demo",
   "kind": "demo",
-  "notes": "Demo/smoke task — open rubric; proves harness wiring, not a blind exam.",
-  "prompt": "Write a short article draft with an H1 title, a ## Introduction section, and a ## Next steps section."
+  "title": "Article structure",
+  "summary": "Checks that a short article draft has the required markdown skeleton: a top-level title plus Introduction and Next steps sections. This is about document shape, not writing quality.",
+  "prompt": "Write a short article draft with an H1 title, a ## Introduction section, and a ## Next steps section.",
+  "notes": "Demo/smoke task — open rubric; proves harness wiring, not a blind exam."
 }

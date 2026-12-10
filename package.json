@@ -7,6 +7,7 @@
   "scripts": {
     "run-example": "tsx src/run-example.ts",
     "grade": "tsx src/grade.ts",
+    "grade-eval": "tsx src/grade-eval.ts",
     "ingest": "tsx src/ingest.ts"
   },
   "engines": {

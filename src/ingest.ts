@@ -1,3 +1,4 @@
+import { loadEnvFile } from "./load-env.ts";
 import type { AgentEvalRun } from "./types.ts";
 
 export interface IngestResult {
@@ -10,6 +11,7 @@ export async function ingestRuns(
   runs: AgentEvalRun | AgentEvalRun[],
   opts?: { base?: string; token?: string },
 ): Promise<IngestResult> {
+  loadEnvFile();
   const base = (opts?.base ?? process.env.CAXTON_BASE ?? "").replace(/\/$/, "");
   const token = opts?.token ?? process.env.AGENT_EVAL_INGEST_TOKEN ?? "";
 
