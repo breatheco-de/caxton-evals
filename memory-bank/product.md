@@ -47,7 +47,9 @@ Prove and demonstrate the agent-skill eval loop — grade → payload → (optio
 - **Open demos** — rubrics and fixtures are public on purpose; this is wiring, not a blind exam.
 - **Expected fails are labeled** — intentional fail fixtures carry `expected_outcome` so Caxton shows **fail (expected)**, not a scary bare fail.
 - **Tasks explain themselves** — each task carries `title` / `summary` / `prompt` so Caxton can show an info popover on Results.
-- **Measurable Writer reports** — notify replies must include a fenced `eval_report` JSON so contract evals can parse keys (not free-form chat).
+- **Measurable agent reports** — each skill under test defines an output contract; Writer beachhead uses fenced `eval_report` JSON.
+- **Evaluator grades any agent** — maps requests to `tasks/<skill>/<task-id>/`; Writer first, more folders later; no task folder → stop, do not invent rubrics.
+- **Evaluator is a swarm peer** — type `evaluator` / instance `evaluator-caxton` / skill `evaluator-core`; a Grok bot runs this harness.
 - **Exact skill versions** — record the skill pack under test (`skill_version`), never a vague “current.”
 - **Dry-run first** — ingest is explicit and token-gated.
 - **Synthetic clarity** — `site: null` runs must be filterable as Synthetic / no site in Caxton.

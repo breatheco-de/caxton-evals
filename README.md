@@ -73,24 +73,86 @@ Layer-2 evals require a machine-readable fence so Grok replies are measurable. W
 
 Rubric rules can use `json_fence`, `json_required_keys`, `json_equals`, and `json_nonempty` (see `task-eval-report-shape`).
 
-### Grade a real agent file
+### Grade a real agent file (optional / manual)
+
+If you already have the Writer’s reply saved as a `.md` file:
 
 ```bash
-npm run grade-eval -- tasks/writer-core/task-eval-report-shape ./path/to/agent-reply.md
-npm run grade-eval -- tasks/writer-core/task-eval-report-shape ./path/to/agent-reply.md --ingest
-npm run grade-eval -- tasks/writer-core/task-eval-report-shape ./out.md --site=site_eval --json
+npm run grade-eval -- tasks/writer-core/task-eval-report-shape ./reply.md --ingest
 ```
 
 Real agent runs omit `expected_outcome` (Caxton shows bare pass/fail).
+
+## Evaluator agent (swarm)
+
+In Caxton CMS the Evaluator is a formal swarm type: **Evaluator: Caxton** (`evaluator-caxton`), skill **evaluator-core**. It appears on the Agents org chart with Auditor / Webmaster peers.
+
+You should not grade by hand. A Grok bot pinned to **evaluator-core** runs this repo and reports results.
+
+It grades **any agent** that has tasks under `tasks/<skill>/<task-id>/`. Writer is the beachhead; Ideator, Reviewer, etc. get their own folders the same way.
+
+### What the evaluator does
+
+1. Learns **who** to grade and **which task** (from you or the Orchestrator).
+2. Saves that agent’s output to a temp `.md` file.
+3. Runs `grade-eval` on `tasks/<skill>/<task-id>/` and optionally `--ingest`.
+4. Replies with who/what, pass/fail, and what failed.
+
+### How it picks the task
+
+```text
+tasks/<skill-id>/<task-id>/
+```
+
+- Example today: `tasks/writer-core/task-eval-report-shape`
+- Later: `tasks/ideator-core/...`, `tasks/orchestrator-core/...`, etc.
+- No folder for that agent yet → Evaluator stops and says the task is missing (does not invent rubrics).
+
+### One-time setup on that bot
+
+1. Clone this repo and run `npm install`.
+2. In Caxton: **Agents → Evals** → mint **eval-ingest** (shown once).
+3. Copy `.env.example` → `.env` and set `CAXTON_BASE` + `AGENT_EVAL_INGEST_TOKEN`.
+4. Do **not** give this bot a content-writing CMS connector.
+
+### Commands
+
+Smoke:
+
+```bash
+npm run run-example -- --ingest
+```
+
+Grade anyone (save their output to `reply.md` first):
+
+```bash
+npm run grade-eval -- <taskDir> ./reply.md --ingest
+```
+
+Writer beachhead example:
+
+```bash
+npm run grade-eval -- tasks/writer-core/task-eval-report-shape ./reply.md --ingest
+```
+
+### What to report back
+
+- Who / skill / task
+- Pass or fail + failed checks
+- Ingest ok or error
+- Caxton: **Agents → Evals** → **Synthetic / no site** (or **All sites**)
 
 ## Layout
 
 ```text
 src/           grade, grade-eval, ingest, run-example, report
-tasks/writer-core/
-  task-structure-pass/     # demo: required headings
-  task-no-slop/            # demo: ban filler phrases
-  task-eval-report-shape/  # contract: eval_report JSON fence
+tasks/
+  <skill-id>/              # one folder per skill under test
+    <task-id>/             # task.json + rubric.json + optional fixtures
+  writer-core/             # beachhead
+    task-structure-pass/   # demo: required headings
+    task-no-slop/          # demo: ban filler phrases
+    task-eval-report-shape/# contract: eval_report JSON fence
 ```
 
 ## Related Caxton docs
