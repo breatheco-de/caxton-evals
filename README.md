@@ -96,7 +96,7 @@ It grades **any agent** that has tasks under `tasks/<skill>/<task-id>/`. Writer 
 1. Learns **who** to grade and **which task** (from you or the Orchestrator).
 2. Saves that agent’s output to a temp `.md` file.
 3. Runs `grade-eval` on `tasks/<skill>/<task-id>/` and optionally `--ingest`.
-4. Replies with who/what, pass/fail, and what failed.
+4. Reports who/what, pass/fail, and what failed to the **swarm agents that have those evals** (and the Orchestrator when it coordinated the run).
 
 ### How it picks the task
 
@@ -141,6 +141,7 @@ npm run grade-eval -- tasks/writer-core/task-eval-report-shape ./reply.md --inge
 - Pass or fail + failed checks
 - Ingest ok or error
 - Caxton: **Agents → Evals** → **Synthetic / no site** (or **All sites**)
+- Send that summary to the **agents under test** (anyone with evals in this run), not to a named person
 
 ## Layout
 

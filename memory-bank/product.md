@@ -49,6 +49,7 @@ Prove and demonstrate the agent-skill eval loop — grade → payload → (optio
 - **Tasks explain themselves** — each task carries `title` / `summary` / `prompt` so Caxton can show an info popover on Results.
 - **Measurable agent reports** — each skill under test defines an output contract; Writer beachhead uses fenced `eval_report` JSON.
 - **Evaluator grades any agent** — maps requests to `tasks/<skill>/<task-id>/`; Writer first, more folders later; no task folder → stop, do not invent rubrics.
+- **Evaluator reports to agents with evals** — outcomes go to the graded swarm agents (and Orchestrator when coordinating), not a personal name.
 - **Evaluator is a swarm peer** — type `evaluator` / instance `evaluator-caxton` / skill `evaluator-core`; a Grok bot runs this harness.
 - **Exact skill versions** — record the skill pack under test (`skill_version`), never a vague “current.”
 - **Dry-run first** — ingest is explicit and token-gated.
